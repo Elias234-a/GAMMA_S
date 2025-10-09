@@ -45,7 +45,7 @@ jobs:
           echo "- Ready for review" >> $GITHUB_STEP_SUMMARY
 
       - name: 💬 Comment on PR
-        uses: actions/github-script@v7
+        uses: actions/github-script@v8
         if: always()
         with:
           script: |
