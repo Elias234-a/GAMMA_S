@@ -1,5 +1,5 @@
 import express from 'express';
-import { protect, authorize } from '../middleware/auth.js';
+import { auth, admin } from '../middleware/auth.js';
 import {
   createPayment,
   getPayment,
@@ -26,7 +26,7 @@ router.post('/webhooks/wompi', wompiWebhook);
 /**
  * Rutas protegidas
  */
-router.use(protect);
+router.use(auth);
 
 /**
  * @route   POST /api/payments/create

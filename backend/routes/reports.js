@@ -1,5 +1,5 @@
 import express from 'express';
-import { protect } from '../middleware/auth.js';
+import { auth } from '../middleware/auth.js';
 import {
   generateSalesReport,
   generateInventoryReport,
@@ -12,7 +12,7 @@ import {
 const router = express.Router();
 
 // Proteger todas las rutas
-router.use(protect);
+router.use(auth);
 
 /**
  * @route   GET /api/reports/dashboard

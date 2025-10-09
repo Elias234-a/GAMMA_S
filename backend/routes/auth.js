@@ -5,7 +5,7 @@ import {
   changePassword,
   validatePasswordStrength 
 } from '../controllers/authController.js';
-import { protect } from '../middleware/auth.js';
+import { auth } from '../middleware/auth.js';
 import rateLimit from 'express-rate-limit';
 
 const router = express.Router();
@@ -61,13 +61,13 @@ router.post('/reset-password', resetPasswordLimiter, resetPassword);
  * @desc    Cambiar contraseña (usuario autenticado)
  * @access  Private
  */
-router.post('/change-password', protect, changePasswordLimiter, changePassword);
+router.post('/change-password', auth, changePasswordLimiter, changePassword);
 
 /**
  * @route   POST /api/auth/validate-password
  * @desc    Validar fortaleza de contraseña
  * @access  Private
  */
-router.post('/validate-password', protect, validatePasswordStrength);
+router.post('/validate-password', auth, validatePasswordStrength);
 
 export default router;
