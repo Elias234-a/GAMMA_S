@@ -11,13 +11,13 @@ WORKDIR /app
 # Install dependencies for production
 FROM base AS dependencies
 COPY package*.json ./
-RUN npm ci --only=production && \
+RUN npm install --only=production && \
     npm cache clean --force
 
 # Install all dependencies (including dev) for build
 FROM base AS build-dependencies
 COPY package*.json ./
-RUN npm ci && \
+RUN npm install && \
     npm cache clean --force
 
 # Development stage
