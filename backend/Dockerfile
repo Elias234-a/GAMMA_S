@@ -1,6 +1,9 @@
 # Base image
 FROM node:18-alpine AS base
 
+# Install Python and build tools for native dependencies
+RUN apk add --no-cache python3 make g++
+
 # Metadata
 LABEL maintainer="GAMMA Service ERP"
 LABEL description="Backend API for GAMMA Service ERP"
