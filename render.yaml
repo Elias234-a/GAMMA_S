@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: gamma-service-backend
+    env: node
+    buildCommand: cd backend && npm install
+    startCommand: node backend/server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 8001
+      - key: MONGODB_URI
+        value: mongodb+srv://gamma_admin:TU_PASSWORD@cluster0.0xyd67m.mongodb.net/gamma_service?retryWrites=true&w=majority
+      - key: JWT_SECRET
+        value: kJ8mN2pQ5rT7vX0zA3bC6dE9fH1iL4mN8pQ2rT5vX0zA3bC6dE9fH1iL4mN
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: FRONTEND_URL
+        value: https://tu-frontend.vercel.app
+      - key: REDIS_ENABLED
+        value: false
