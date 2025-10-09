@@ -46,7 +46,7 @@
     "nodemailer": "^6.9.7",
     "pdfkit": "^0.15.0",
     "qrcode": "^1.5.4",
-    "rate-limiter-flexible": "^2.4.1",
+    "rate-limiter-flexible": "^8.0.1",
     "stripe": "^14.14.0",
     "swagger-jsdoc": "^6.2.8",
     "swagger-ui-express": "^5.0.1",
