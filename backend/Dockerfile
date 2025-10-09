@@ -1,6 +1,9 @@
 # Base image
 FROM node:18-alpine AS base
 
+# Install Python and build tools for native dependencies
+RUN apk add --no-cache python3 make g++
+
 # Metadata
 LABEL maintainer="GAMMA Service ERP"
 LABEL description="Backend API for GAMMA Service ERP"
@@ -11,13 +14,13 @@ WORKDIR /app
 # Install dependencies for production
 FROM base AS dependencies
 COPY package*.json ./
-RUN npm ci --only=production && \
+RUN npm install --only=production && \
     npm cache clean --force
 
 # Install all dependencies (including dev) for build
 FROM base AS build-dependencies
 COPY package*.json ./
-RUN npm ci && \
+RUN npm install && \
     npm cache clean --force
 
 # Development stage
