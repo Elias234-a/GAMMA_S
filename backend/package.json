@@ -22,7 +22,7 @@
     "seed:clean": "node --no-warnings=ExperimentalWarning seeds/cleanDatabase.js"
   },
   "dependencies": {
-    "@sentry/node": "^7.99.0",
+    "@sentry/node": "^10.19.0",
     "@sentry/profiling-node": "^7.99.0",
     "axios": "^1.12.2",
     "bcryptjs": "^2.4.3",
